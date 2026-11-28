@@ -10,6 +10,13 @@ type: "[[Application]]"
 
 ## Mistral Vibe Work
 ## Mistral Vibe Code
+### Commands
+- [MAJ]+[TAB]
+	- ask: Ask for approval before every tool execution
+	- accept edits: Default — auto-approves file edits, asks for other tools
+	- smart approve: A classifier auto-runs calls it judges safe, asks for risky ones
+	- auto approve: Auto-approves all tool calls (YOLO mode)
+
 
 ### Layout
 Here's the standard layout for a repo set up for Mistral Vibe. Everything lives under `.vibe/` at the project root (loaded only once the folder is trusted) plus an `AGENTS.md`:
@@ -61,6 +68,8 @@ my-repo/
 Minimal setup for most repos is just an `AGENTS.md` at the root; 
 add `.vibe/` pieces only as needed. 
 I notice your `peano` vault has a plugin committed already — want me to check whether it follows this layout, or scaffold an `AGENTS.md`/`.vibe/` structure for it?
+
+
 
 # Security
 

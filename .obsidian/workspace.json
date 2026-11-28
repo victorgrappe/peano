@@ -62,7 +62,8 @@
               "title": "AI Model"
             }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -130,7 +131,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "peano/base/peano.base",
+                "file": "peano/md/Mistral Vibe.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -231,7 +232,7 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "peano/base/peano.base"
+                "file": "peano/md/Mistral Vibe.md"
               },
               "icon": "lucide-info",
               "title": "File properties"
@@ -250,7 +251,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "peano/base/peano.base",
+                "file": "peano/md/Mistral Vibe.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -275,7 +276,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "peano/base/peano.base",
+                "file": "peano/md/Mistral Vibe.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -302,11 +303,11 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "1e174b2b0b852aac",
+  "active": "ca3117a57e687855",
   "lastOpenFiles": [
+    "peano/base/peano.base",
     "peano/md/Entity.md",
     "peano/md/AI Model.md",
-    "peano/base/peano.base",
     "peano/asset/Pasted image 20261128023933.png",
     "peano/md/Peano Curve.md",
     "peano/md/Untitled.md",
