@@ -77,3 +77,22 @@ views:
     columnSize:
       formula.class__path: 196
       file.name: 291
+  - type: table
+    name: type
+    filters:
+      and:
+        - "!type.isEmpty()"
+    groupBy:
+      property: type
+      direction: ASC
+    order:
+      - type
+      - file.name
+      - file.backlinks
+      - file.links
+      - file.embeds
+    columnSize:
+      note.type: 115
+      file.name: 284
+      file.backlinks: 292
+      file.links: 348

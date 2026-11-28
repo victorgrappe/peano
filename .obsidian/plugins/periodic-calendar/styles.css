@@ -1,0 +1,683 @@
+/*
+ * Periodic Calendar styles.
+ *
+ * Rule for this file: only Obsidian CSS variables, never literal colors, so the
+ * plugin adapts to any theme in both light and dark mode.
+ *
+ * Class names mirror Liam Cain's Calendar plugin (`container`, `calendar`, `nav`,
+ * `title`, `day`, `week-num`, `dot`, `today`, `active`, `adjacent-month`,
+ * `weekend`, `dot-container`, `reset-button`, `arrow`) so CSS snippets written
+ * for it keep working here. The indirection through `--color-*` variables is the
+ * original's too, and is the intended override point.
+ */
+
+.periodic-calendar-view {
+	--color-background-heading: transparent;
+	--color-background-day: transparent;
+	--color-background-weeknum: transparent;
+	--color-background-weekend: transparent;
+	--color-dot: var(--text-muted);
+	--color-arrow: var(--text-muted);
+	--color-button: var(--text-muted);
+	--color-text-title: var(--text-normal);
+	--color-text-heading: var(--text-muted);
+	--color-text-day: var(--text-normal);
+	/* Today is a filled pill: the accent is its background and the text on it is
+	   the inverted one. `--color-text-today` keeps meaning "the colour today's
+	   number is written in", which is what a snippet overriding it expects. */
+	--color-background-today: var(--interactive-accent);
+	--color-text-today: var(--text-on-accent);
+	/* The selection ring. Deliberately not the accent: that is the heatmap's
+	   colour, and a ring in it vanishes over a shaded cell. */
+	--color-active-ring: var(--text-normal);
+	--color-text-weeknum: var(--text-muted);
+	/*
+	 * The calendar lives in a sidebar the user can drag to any width, so what has
+	 * to adapt is the *panel's* width, not the window's — a media query would be
+	 * answering the wrong question. Everything narrow-specific is in the
+	 * `@container` block at the end of this file.
+	 */
+	container-type: inline-size;
+	padding: 0 var(--size-4-2);
+}
+
+.periodic-calendar-view.is-mobile {
+	padding: 0;
+}
+
+/* ------------------------------------------------------------------ header */
+
+.periodic-calendar-view .nav {
+	display: flex;
+	align-items: center;
+	/* Without this the row refuses to shrink below its content and pushes the
+	   arrows out of the panel — which is a sideways scrollbar in a sidebar. */
+	min-width: 0;
+	width: 100%;
+	margin: var(--size-4-2) 0 var(--size-4-3);
+}
+
+.periodic-calendar-view .title {
+	/* The title is the only part that may give way; the controls must stay
+	   reachable, so they never shrink and the month name truncates instead. */
+	min-width: 0;
+	overflow: hidden;
+	margin: 0;
+	color: var(--color-text-title);
+	font-size: var(--font-ui-large);
+	line-height: 1.2;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.periodic-calendar-view .title .month {
+	font-weight: var(--font-semibold);
+	text-transform: capitalize;
+}
+
+.periodic-calendar-view .title .year {
+	color: var(--interactive-accent);
+}
+
+.periodic-calendar-view .right-nav {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	margin-left: auto;
+}
+
+.periodic-calendar-view .arrow,
+.periodic-calendar-view .reset-button,
+.periodic-calendar-view .periodic-calendar-period {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: none;
+	background-color: transparent;
+	border-radius: var(--radius-s);
+	cursor: pointer;
+}
+
+.periodic-calendar-view .arrow {
+	width: max(var(--size-4-6), var(--cp-touch-target, 0px));
+	height: max(var(--size-4-6), var(--cp-touch-target, 0px));
+	padding: 0;
+	color: var(--color-arrow);
+}
+
+.periodic-calendar-view .arrow .svg-icon {
+	width: var(--icon-s);
+	height: var(--icon-s);
+}
+
+.periodic-calendar-view .reset-button {
+	margin: 0 var(--size-2-1);
+	padding: 0 var(--size-2-2);
+	color: var(--color-button);
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-semibold);
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+
+.periodic-calendar-view .arrow:hover,
+.periodic-calendar-view .reset-button:hover,
+.periodic-calendar-view .periodic-calendar-period:hover {
+	background-color: var(--background-modifier-hover);
+	color: var(--text-normal);
+}
+
+/* Period shortcuts: yearly, semester, quarterly and monthly notes, coarsest
+ * first — `2026 · S2 · Q3 · Aug` — which is also their tab order. */
+.periodic-calendar-view .periodic-calendar-periods {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--size-2-1);
+	margin-bottom: var(--size-4-2);
+}
+
+/*
+ * A period button is a calendar cell like any other — sources decorate it with
+ * dots and a value — so its label and its dot row stack vertically.
+ */
+.periodic-calendar-view .periodic-calendar-period {
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: 1px;
+	min-width: var(--size-4-12);
+	padding: var(--size-2-2) var(--size-2-2);
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+	text-transform: capitalize;
+}
+
+.periodic-calendar-view .periodic-calendar-period.has-note {
+	color: var(--text-normal);
+	background-color: var(--background-modifier-border);
+}
+
+/* The ring, and the colours it needs, are with the day cell's `.active` rule. */
+.periodic-calendar-view .periodic-calendar-period.active {
+	color: var(--text-normal);
+}
+
+/* -------------------------------------------------------------------- grid */
+
+.periodic-calendar-view .calendar {
+	width: 100%;
+	border-collapse: collapse;
+	table-layout: fixed;
+}
+
+.periodic-calendar-view .calendar th {
+	padding: var(--size-2-1);
+	background-color: var(--color-background-heading);
+	color: var(--color-text-heading);
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-medium);
+	letter-spacing: 0.02em;
+	text-align: center;
+	text-transform: uppercase;
+	border: none;
+}
+
+.periodic-calendar-view .calendar td {
+	padding: 0;
+	border: none;
+	vertical-align: top;
+}
+
+/*
+ * Two weekday abbreviations live in every header cell — `Mon` and `Mo`, both from
+ * moment so they are right in any locale — and only one is ever displayed. Three
+ * letters need about 32 px with the padding and the uppercasing, which is more
+ * than a column gets below roughly 270 px of panel; the result was neighbouring
+ * headers running into each other and the view overflowing sideways.
+ */
+.periodic-calendar-view .calendar th.weekday > span {
+	max-width: 100%;
+	/* Last-resort guard: whatever the width and whatever the locale's
+	   abbreviation, a header clips instead of bleeding into its neighbour. */
+	overflow: hidden;
+}
+
+.periodic-calendar-view .calendar th.weekday .periodic-calendar-weekday-full {
+	display: inline-block;
+}
+
+.periodic-calendar-view .calendar th.weekday .periodic-calendar-weekday-min {
+	display: none;
+}
+
+.periodic-calendar-view .calendar col.weekend,
+.periodic-calendar-view .calendar td.weekend {
+	background-color: var(--color-background-weekend);
+}
+
+.periodic-calendar-view .periodic-calendar-week-col {
+	width: 2.2em;
+}
+
+.periodic-calendar-view .periodic-calendar-week-cell {
+	border-right: 1px solid var(--background-modifier-border);
+}
+
+/* -------------------------------------------------------------------- cells */
+
+/*
+ * Cell type is a step larger than Obsidian's smallest UI sizes, which is what
+ * the original Calendar reads like: it sets days at `0.8em` of the sidebar's own
+ * text size (~13 px) and week numbers at `0.65em` (~10.5 px), not at the UI
+ * scale. Matching that is the whole reason these are not `--font-ui-smaller` and
+ * `--font-smallest`: at those sizes the grid was legible but noticeably meaner
+ * than the plugin it replaces.
+ *
+ * Everything that labels the grid (weekday header, week numbers, the Today
+ * button) sits on the same UI scale as the days, never on an `em` size like
+ * `--font-smaller`: an `em` follows whatever the sidebar inherits, which the
+ * user's font size and theme can push well past 13 px, and then the labels
+ * outgrow the days they label (#2).
+ */
+.periodic-calendar-view .day,
+.periodic-calendar-view .week-num {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 1px;
+	min-height: max(2.15em, var(--cp-touch-target, 0px));
+	padding: var(--size-2-1);
+	border-radius: var(--radius-s);
+	cursor: pointer;
+	text-align: center;
+	transition:
+		background-color 100ms ease-in,
+		color 100ms ease-in;
+}
+
+.periodic-calendar-view .day {
+	background-color: var(--color-background-day);
+	color: var(--color-text-day);
+	font-size: var(--font-ui-small);
+}
+
+.periodic-calendar-view .week-num {
+	background-color: var(--color-background-weeknum);
+	color: var(--color-text-weeknum);
+	font-size: var(--font-ui-small);
+}
+
+.periodic-calendar-view .day:hover,
+.periodic-calendar-view .week-num:hover {
+	background-color: var(--background-modifier-hover);
+}
+
+/*
+ * Today: a **pill around the number**, not a coloured number.
+ *
+ * Tinting the digit was the original Calendar's mark and it disappeared here:
+ * the heatmap shades whole cells in the very same accent, so on a busy day the
+ * accent-coloured number was one accent on top of another and today read like
+ * any other cell. The pill is a *shape*, drawn inside the cell and over
+ * whatever shade it carries, so it survives an empty day and the darkest bucket
+ * alike — and it never competes with the ring below, which marks something
+ * else entirely.
+ */
+.periodic-calendar-view .day.today .periodic-calendar-text {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 1.65em;
+	height: 1.65em;
+	padding: 0 var(--size-2-1);
+	border-radius: var(--radius-l);
+	background-color: var(--color-background-today);
+	color: var(--color-text-today);
+	font-weight: var(--font-bold);
+	line-height: 1;
+}
+
+.periodic-calendar-view .day.adjacent-month {
+	opacity: 0.4;
+}
+
+/*
+ * The period whose note is open: a **ring**, not a fill — and a ring in a
+ * neutral colour, not in the accent.
+ *
+ * A fill was the original Calendar's look, and it lost against the heatmap: a
+ * solid accent cell is indistinguishable from the darkest bucket, so "the note
+ * you are reading" and "your busiest day" became the same picture. Drawing the
+ * ring in the accent only moved the collision to the outline — an accent
+ * contour over an accent shade is a border nobody can see at a glance.
+ *
+ * So the ring is drawn in the text colour instead. The heatmap owns the accent
+ * and everything painted in it reads as *volume*; selection is the one mark
+ * that must be readable on every shade, and a neutral contour is legible over
+ * all five buckets and over an empty cell. Today keeps its accent pill inside,
+ * so a day that is both shows both marks without either explaining the other.
+ */
+.periodic-calendar-view .day.active,
+.periodic-calendar-view .day.active.today,
+.periodic-calendar-view .week-num.active,
+.periodic-calendar-view .periodic-calendar-period.active {
+	box-shadow: inset 0 0 0 2px var(--color-active-ring);
+	font-weight: var(--font-semibold);
+}
+
+/* No `background-color` above on purpose: it would beat the intensity class on
+   specificity and blank out the very shade the ring is drawn over. */
+
+.periodic-calendar-view .day.active:hover,
+.periodic-calendar-view .week-num.active:hover,
+.periodic-calendar-view .periodic-calendar-period.active:hover {
+	background-color: var(--background-modifier-hover);
+}
+
+.periodic-calendar-view .week-num.is-unavailable {
+	cursor: default;
+	opacity: 0.5;
+}
+
+.periodic-calendar-view .day:focus-visible,
+.periodic-calendar-view .week-num:focus-visible,
+.periodic-calendar-view .arrow:focus-visible,
+.periodic-calendar-view .reset-button:focus-visible,
+.periodic-calendar-view .periodic-calendar-period:focus-visible {
+	outline: 2px solid var(--interactive-accent);
+	outline-offset: 1px;
+}
+
+/*
+ * The cell's accessible name. It is not an `aria-label` because Obsidian builds
+ * its tooltips from that attribute, and the hover setting has a "Nothing"
+ * option that has to mean nothing. Standard visually-hidden recipe: out of
+ * flow, so it cannot disturb the cell's layout, and never `display: none`,
+ * which would hide it from screen readers too.
+ */
+.periodic-calendar-view .periodic-calendar-a11y-name {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	/* No `clip-path` here: the directory's CSS linter reports it as only
+	   partially supported by the Obsidian versions in the field, and a 1×1 box
+	   with `overflow: hidden` already hides the text from sight while leaving it
+	   to the screen reader. The clip was belt and braces. */
+	white-space: nowrap;
+	border: 0;
+}
+
+/* ------------------------------------------------------------------ footer */
+
+/*
+ * The summary strip: one card per figure a source reports for the displayed
+ * month — a card, but a small one.
+ *
+ * It went through both extremes. Boxes with `--font-ui-medium` numbers and
+ * uppercase labels took as much vertical room as two weeks of the grid, in a
+ * panel whose whole job is the grid; borderless one-line chips saved the room but
+ * stopped reading as figures worth glancing at. This is the middle: the card is
+ * back, at about half the height.
+ *
+ * A grid rather than a flex row, because `auto-fit` + `minmax` drops to fewer
+ * columns as the sidebar narrows instead of squeezing cards until the numbers
+ * wrap. Cards that do not fit move to the next line and are never put behind a
+ * horizontal scroller, which in a panel that already scrolls vertically would
+ * hide them with no affordance. The card limit in settings bounds the lines.
+ */
+.periodic-calendar-view .periodic-calendar-footer {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(3.75rem, 1fr));
+	gap: var(--size-2-1);
+	margin: var(--size-2-3) 0 var(--size-2-2);
+	padding-top: var(--size-2-3);
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+/* A month nobody has written in must not leave a stripe of nothing behind. */
+.periodic-calendar-view .periodic-calendar-footer.is-empty {
+	display: none;
+}
+
+.periodic-calendar-view .periodic-calendar-card {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	/* Without this a long label would set the column's floor and stop it
+	   shrinking, which is exactly what breaks a narrow sidebar. */
+	min-width: 0;
+	padding: var(--size-2-1) var(--size-2-2);
+	background-color: var(--background-secondary);
+	box-shadow: none;
+	border: none;
+	border-radius: var(--radius-s);
+	line-height: 1.25;
+	text-align: left;
+}
+
+.periodic-calendar-view .periodic-calendar-card-figure {
+	display: flex;
+	align-items: center;
+	gap: var(--size-2-1);
+	max-width: 100%;
+}
+
+.periodic-calendar-view .periodic-calendar-card-icon {
+	display: inline-flex;
+	flex: 0 0 auto;
+	color: var(--text-faint);
+}
+
+.periodic-calendar-view .periodic-calendar-card-icon .svg-icon {
+	width: var(--icon-xs);
+	height: var(--icon-xs);
+}
+
+.periodic-calendar-view .periodic-calendar-card-value {
+	overflow: hidden;
+	color: var(--text-normal);
+	font-size: var(--font-ui-smaller);
+	font-weight: var(--font-semibold);
+	line-height: 1.2;
+	font-variant-numeric: tabular-nums;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.periodic-calendar-view .periodic-calendar-card-label {
+	overflow: hidden;
+	max-width: 100%;
+	color: var(--text-muted);
+	font-size: var(--font-smallest);
+	letter-spacing: 0.02em;
+	text-overflow: ellipsis;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+/* Only a card with an `onClick` behaves like something you can press — and only
+   those need a finger-sized target, which is also why only those get padding:
+   a chip that does nothing is text, and text does not need a hit area. */
+.periodic-calendar-view .periodic-calendar-card.is-interactive {
+	cursor: pointer;
+	min-height: var(--cp-touch-target, 0px);
+	justify-content: center;
+}
+
+.periodic-calendar-view .periodic-calendar-card.is-interactive:hover {
+	background-color: var(--background-modifier-hover);
+}
+
+.periodic-calendar-view .periodic-calendar-card.is-interactive:focus-visible {
+	outline: 2px solid var(--interactive-accent);
+	outline-offset: 1px;
+}
+
+/* ------------------------------------------------------- source decorations */
+
+.periodic-calendar-view .dot-container {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 2px;
+	min-height: 6px;
+	line-height: 6px;
+}
+
+/* Every cell renders the row. With no source contributing a dot anywhere, its
+   6px floor plus the cell's gap would push every number off-center, so it goes.
+   Scoped to the whole view, not to each cell: with at least one dot on screen,
+   the reserved row is what keeps every number in a row on one baseline.
+   `is-dotless` is set by `scheduleDotCheck` in day-cell.ts (the directory's
+   scanner flags a parent selector here, so the stylesheet does not use one). */
+.periodic-calendar-view.is-dotless .dot-container {
+	display: none;
+}
+
+/* 6 px, which is the original Calendar's dot size. */
+.periodic-calendar-view .dot {
+	--periodic-calendar-dot-color: var(--color-dot);
+	display: inline-block;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+}
+
+.periodic-calendar-view .dot.filled {
+	background-color: var(--periodic-calendar-dot-color);
+}
+
+.periodic-calendar-view .dot.hollow {
+	background-color: transparent;
+	border: 1px solid var(--periodic-calendar-dot-color);
+}
+
+/* Dots in the active cell keep their own colours: the cell is no longer filled
+   with the accent, so there is nothing they would be invisible against. */
+
+/*
+ * Built-in sources. Every class a source contributes reaches the DOM prefixed
+ * with that source's id — `<source-id>-<class>` — so two sources can pick the
+ * same name without colliding, and a snippet can restyle or hide exactly one of
+ * them. Tag dots carry their color as a custom property set from TypeScript,
+ * always an Obsidian variable and never a literal.
+ */
+.periodic-calendar-view .dot.periodic-calendar-word-count-word {
+	--periodic-calendar-dot-color: var(--text-faint);
+}
+
+/*
+ * A cell that would accept the drag currently in progress. The header's period
+ * buttons are cells too, so they show the same affordance as a day.
+ */
+/* Dashed, so it cannot be mistaken for the solid ring of the active period. */
+.periodic-calendar-view .day.is-drop-target,
+.periodic-calendar-view .week-num.is-drop-target,
+.periodic-calendar-view .periodic-calendar-period.is-drop-target {
+	background-color: var(--background-modifier-hover);
+	outline: 2px dashed var(--interactive-accent);
+	outline-offset: -2px;
+}
+
+/*
+ * A source's figure printed in the cell, under the day number.
+ *
+ * Deliberately the smallest type in the view and muted: it sits directly below a
+ * number of the same shape — the day of the month — and at similar sizes the two
+ * read as one four-digit figure. Smaller, lighter and tabular is what tells them
+ * apart at a glance.
+ */
+.periodic-calendar-view .periodic-calendar-value {
+	color: var(--text-muted);
+	font-size: var(--font-smallest);
+	font-variant-numeric: tabular-nums;
+	line-height: 1;
+	opacity: 0.9;
+}
+
+/*
+ * Numeric contributions shown as a background intensity — the default, since a
+ * shaded cell reads as a heatmap without spending any of the cell's room. Five
+ * discrete buckets keep this in CSS, where themes can override it.
+ *
+ * The ramp stops at 65% rather than 80%: the day number sits *on* this shade in
+ * `--text-normal`, and above roughly two thirds of a saturated accent the number
+ * is the thing that suffers. A heatmap whose busiest day is unreadable has
+ * traded away the information it was drawing.
+ */
+.periodic-calendar-view .periodic-calendar-intensity-1 {
+	background-color: color-mix(in srgb, var(--color-accent) 12%, transparent);
+}
+
+.periodic-calendar-view .periodic-calendar-intensity-2 {
+	background-color: color-mix(in srgb, var(--color-accent) 24%, transparent);
+}
+
+.periodic-calendar-view .periodic-calendar-intensity-3 {
+	background-color: color-mix(in srgb, var(--color-accent) 37%, transparent);
+}
+
+.periodic-calendar-view .periodic-calendar-intensity-4 {
+	background-color: color-mix(in srgb, var(--color-accent) 50%, transparent);
+}
+
+.periodic-calendar-view .periodic-calendar-intensity-5 {
+	background-color: color-mix(in srgb, var(--color-accent) 65%, transparent);
+}
+
+/* ------------------------------------------------------------- adaptations */
+
+/*
+ * Touch targets need to be comfortable when there is no mouse.
+ *
+ * The floor is a variable fed by **two** signals, because neither alone is
+ * enough. `pointer: coarse` asks the right question but is *not* emulated: under
+ * `dev:mobile on` it stays false, so rules living only in that media query had
+ * never once been seen to run. `body.is-mobile` is what Obsidian sets on every
+ * phone and tablet — and on the emulator — which makes the same floor verifiable
+ * without a device. Together they cover a desktop touchscreen as well.
+ *
+ * `max()` against the desktop value keeps each declaration in one place instead
+ * of restating the whole rule inside a conditional block, and `0px` on desktop
+ * makes every one of them a no-op there.
+ */
+.periodic-calendar-view {
+	--cp-touch-target: 0px;
+}
+
+@media (pointer: coarse) {
+	.periodic-calendar-view {
+		--cp-touch-target: 44px;
+	}
+}
+
+body.is-mobile .periodic-calendar-view {
+	--cp-touch-target: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.periodic-calendar-view .day,
+	.periodic-calendar-view .week-num {
+		transition: none;
+	}
+}
+
+/*
+ * A narrow panel. The threshold is where `Mon` stops fitting in a day column,
+ * measured rather than guessed: at 276 px of content the header cell is exactly
+ * as wide as its text, and every pixel below that overlaps.
+ *
+ * One thing changes, and it is about looking deliberate rather than broken: the
+ * weekday headers drop to two letters. The footer needs nothing here since its
+ * chips are content-sized and wrap on their own.
+ */
+@container (max-width: 17rem) {
+	/* The month name keeps its own line rather than being truncated: at this
+	   width the controls and "September 2026" cannot share a row, and losing the
+	   month you are looking at is the worse trade. */
+	.periodic-calendar-view .nav {
+		flex-wrap: wrap;
+		row-gap: var(--size-2-1);
+	}
+
+	.periodic-calendar-view .title {
+		flex: 1 1 100%;
+	}
+
+	.periodic-calendar-view .calendar th.weekday .periodic-calendar-weekday-full {
+		display: none;
+	}
+
+	.periodic-calendar-view .calendar th.weekday .periodic-calendar-weekday-min {
+		display: inline-block;
+	}
+
+	/* Horizontal padding is what a column can least afford here. */
+	.periodic-calendar-view .calendar th {
+		padding: var(--size-2-1) 0;
+		letter-spacing: 0;
+	}
+
+	.periodic-calendar-view .periodic-calendar-week-col {
+		width: 1.7em;
+	}
+}
+
+/*
+ * Narrower still — a sidebar dragged down to about 190 px. Two letters and the
+ * week column no longer both fit, so the week column gives up some width and the
+ * headers give up the uppercasing, which is what was costing the last two pixels
+ * and clipping `Mo` and `We`.
+ */
+@container (max-width: 11rem) {
+	.periodic-calendar-view .periodic-calendar-week-col {
+		width: 1.4em;
+	}
+
+	.periodic-calendar-view .calendar th {
+		text-transform: none;
+	}
+}

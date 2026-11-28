@@ -1,0 +1,22 @@
+{
+  "weekStart": "locale",
+  "localeOverride": "system-default",
+  "showWeekNumbers": true,
+  "confirmBeforeCreate": true,
+  "showPeriodShortcuts": true,
+  "valueDisplay": "intensity",
+  "hoverMode": "summary",
+  "visualDefaultsApplied": true,
+  "showFooter": true,
+  "maxSummaryCards": 4,
+  "disabledSources": [
+    "periodic-calendar-word-count",
+    "periodic-calendar-tags"
+  ],
+  "sourceDefaultsApplied": true,
+  "wordsPerDot": 250,
+  "semesterEnabled": false,
+  "semesterFolder": "",
+  "semesterFormat": "YYYY-[S]{semester}",
+  "semesterTemplate": ""
+}

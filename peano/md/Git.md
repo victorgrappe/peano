@@ -1,5 +1,5 @@
 ---
-type: "[[Software]]"
+type: "[[Application]]"
 ---
 
 

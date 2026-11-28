@@ -1,0 +1,10 @@
+{
+	"id": "periodic-calendar",
+	"name": "Periodic Calendar",
+	"version": "0.4.3",
+	"minAppVersion": "1.10.0",
+	"description": "Calendar for your periodic notes — daily, weekly, monthly, quarterly, semester and yearly — shaded by how much each day holds, and extensible by other plugins.",
+	"author": "Alex Ojeda Copa",
+	"authorUrl": "https://github.com/alex-roc",
+	"isDesktopOnly": false
+}
