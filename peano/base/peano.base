@@ -1,9 +1,23 @@
+filters:
+  and:
+    - file.path.contains("/md/")
+formulas:
+  class__path__1: if(class.isEmpty(), type, class)
+  class__path__2: if(formula.class__path__1.isEmpty(), "", list(formula.class__path__1)[0].asFile().properties["class"])
+  class__path__3: if(formula.class__path__2.isEmpty(), "", list(formula.class__path__2)[0].asFile().properties["class"])
+  class__path__4: if(formula.class__path__3.isEmpty(), "", list(formula.class__path__3)[0].asFile().properties["class"])
+  class__path__5: if(formula.class__path__4.isEmpty(), "", list(formula.class__path__4)[0].asFile().properties["class"])
+  class__path__6: if(formula.class__path__5.isEmpty(), "", list(formula.class__path__5)[0].asFile().properties["class"])
+  class__path__7: if(formula.class__path__6.isEmpty(), "", list(formula.class__path__6)[0].asFile().properties["class"])
+  class__path__8: if(formula.class__path__7.isEmpty(), "", list(formula.class__path__7)[0].asFile().properties["class"])
+  class__path: '[formula.class__path__1, formula.class__path__2, formula.class__path__3, formula.class__path__4, formula.class__path__5, formula.class__path__6, formula.class__path__7, formula.class__path__8].filter(!value.isEmpty()).map(list(value)[0].asFile().basename).reverse().join(".")'
 views:
   - type: table
     name: file
     order:
       - file.mtime
       - file.ctime
+      - formula.class__path
       - file.name
       - class
       - type
@@ -21,7 +35,8 @@ views:
       - property: file.mtime
         direction: DESC
     columnSize:
-      file.name: 133
+      formula.class__path: 191
+      file.name: 266
       note.class: 122
       file.links: 291
       file.backlinks: 270
@@ -41,6 +56,7 @@ views:
       - "[[Entity]]"
     order:
       - class
+      - formula.class__path
       - file.name
       - file.backlinks
       - file.links
@@ -50,3 +66,14 @@ views:
       file.name: 104
       file.backlinks: 231
       file.links: 229
+  - type: table
+    name: class__path
+    order:
+      - formula.class__path
+      - file.name
+    sort:
+      - property: formula.class__path
+        direction: ASC
+    columnSize:
+      formula.class__path: 207
+      file.name: 291
