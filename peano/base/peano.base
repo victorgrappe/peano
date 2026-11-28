@@ -1,0 +1,48 @@
+views:
+  - type: table
+    name: file
+    order:
+      - file.name
+      - file.mtime
+      - file.ctime
+      - file.links
+      - file.backlinks
+      - file.embeds
+      - file.tags
+      - file.path
+      - file.folder
+      - file.basename
+      - file.ext
+      - file.fullname
+      - file.size
+    sort:
+      - property: file.ctime
+        direction: ASC
+    columnSize:
+      file.name: 104
+      file.links: 291
+      file.backlinks: 270
+  - type: table
+    name: class
+    filters:
+      or:
+        - "!class.isEmpty()"
+        - file.name == link("Entity")
+    groupBy:
+      property: class
+      direction: ASC
+    groupOrder:
+      - 
+      - "[[Entity]]"
+      - "[[Software]]"
+    order:
+      - class
+      - file.name
+      - file.backlinks
+      - file.links
+      - file.embeds
+    columnSize:
+      note.class: 122
+      file.name: 104
+      file.backlinks: 231
+      file.links: 229

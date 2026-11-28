@@ -1,0 +1,67 @@
+---
+type: "[[Application]]"
+---
+# Models
+
+
+
+
+# 2 Modes
+
+## Mistral Vibe Work
+## Mistral Vibe Code
+
+### Layout
+Here's the standard layout for a repo set up for Mistral Vibe. Everything lives under `.vibe/` at the project root (loaded only once the folder is trusted) plus an `AGENTS.md`:
+
+```
+my-repo/
+├── AGENTS.md                  # Directory-scoped instructions for the model (repo root)
+├── .vibe/
+│   ├── config.toml            # Project-specific config, overrides ~/.vibe/config.toml
+│   ├── hooks.toml             # Project hooks (lifecycle events)
+│   ├── skills/                # Project skills (each a subdir with SKILL.md)
+│   ├── agents/                # Custom agents / subagents (*.toml)
+│   ├── prompts/               # Custom prompts (*.md)
+│   └── plugins/               # Project plugins
+└── .agents/
+    └── skills/                # Standard Agent Skills directory (also picked up)
+```
+
+### Key points
+- **`AGENTS.md`**
+	- the most important file
+	- Vibe loads it at startup from the project root; subdirectory `AGENTS.md` files are injected lazily when files below them are read. 
+	- Put 
+		- build commands
+		- conventions
+		- "do/don't" rules here.
+- **`.vibe/config.toml`**
+	- per-project settings (
+		- model, 
+		- tool permissions, 
+		- enabled tools/skills)
+	- Only loaded for **trusted** folders; 
+	- Vibe prompts to trust on first open, and the trust decision is stored in `~/.vibe/trusted_folders.toml` (not in the repo).
+- **`.vibe/hooks.toml`*
+	- hooks like 
+		- `pre_tool`, 
+		- `post_agent`, 
+		- `session_start` (e.g. run lint after each turn).
+- **Skills**
+	- `.vibe/skills/<name>/SKILL.md` with YAML frontmatter (`name`, `description`)
+	- discoverable via the `skill` tool and `/skills`.
+- **Secrets** 
+	- API keys go in `~/.vibe/.env` (user-level), never in the repo. 
+	- Don't commit any `.env` files.
+- **Version control**
+	- all of the above is meant to be committed so the whole team shares the setup. 
+	- Your personal overrides live outside the repo (`~/.vibe/`), so nothing to gitignore beyond your usual rules.
+
+Minimal setup for most repos is just an `AGENTS.md` at the root; 
+add `.vibe/` pieces only as needed. 
+I notice your `peano` vault has a plugin committed already — want me to check whether it follows this layout, or scaffold an `AGENTS.md`/`.vibe/` structure for it?
+
+# Security
+
+
