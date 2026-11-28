@@ -75,5 +75,5 @@ views:
       - property: formula.class__path
         direction: ASC
     columnSize:
-      formula.class__path: 207
+      formula.class__path: 196
       file.name: 291

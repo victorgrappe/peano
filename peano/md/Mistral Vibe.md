@@ -17,20 +17,6 @@ created_by: "[[Mistral AI]]"
 
 ### Commands
 
-#### Shortcuts
-
-| Combination | Action                                                                                                                                                                                                                                                                                              |
-| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [MAJ]+[TAB] | Cycle over:<br>	- ask: Ask for approval before every tool execution<br>	- accept edits: Default — auto-approves file edits, asks for other tools<br>	- smart approve: A classifier auto-runs calls it judges safe, asks for risky ones<br>	- auto approve: Auto-approves all tool calls (YOLO mode) |
-|             |                                                                                                                                                                                                                                                                                                     |
-
-#### Slash Commands
-
-| Command | Action                                                                                                                                                                         |
-| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| /model  | Switch model between:<br>- Mistral Large 4<br>- Mistral Medium 3.5<br>- GLM 5.3 (Mistral Hosted)<br>- GLM 5.3 Flash (Mistral Hosted)<br>- DeepSeek V4.1 Flash (Mistral Hosted) |
-|         |                                                                                                                                                                                |
-
 
 #### Bash commands
 ```
@@ -40,6 +26,23 @@ vibe -c                        # continue your last session in this folder
 vibe --resume                  # pick a session from the list
 vibe --version                 # check installed version
 ```
+
+#### Slash Commands
+
+| Command | Action                                                                                                                                                                         |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| /model  | Switch model between:<br>- Mistral Large 4<br>- Mistral Medium 3.5<br>- GLM 5.3 (Mistral Hosted)<br>- GLM 5.3 Flash (Mistral Hosted)<br>- DeepSeek V4.1 Flash (Mistral Hosted) |
+| /clear  | Start a new conversation. Optionally pass a prompt to it                                                                                                                       |
+
+#### Shortcuts
+
+| Combination | Action                                                                                                                                                                                                                                                                                              |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [MAJ]+[TAB] | Cycle over:<br>	- ask: Ask for approval before every tool execution<br>	- accept edits: Default — auto-approves file edits, asks for other tools<br>	- smart approve: A classifier auto-runs calls it judges safe, asks for risky ones<br>	- auto approve: Auto-approves all tool calls (YOLO mode) |
+|             |                                                                                                                                                                                                                                                                                                     |
+
+
+
 ### Layout
 Here's the standard layout for a repo set up for Mistral Vibe. Everything lives under `.vibe/` at the project root (loaded only once the folder is trusted) plus an `AGENTS.md`:
 
