@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "24b3a634a2d64bb0",
+        "id": "52509cb6a4244be3",
         "type": "tabs",
         "children": [
           {
-            "id": "71a40fc561a8008c",
+            "id": "98ab1d46e2143445",
             "type": "leaf",
             "state": {
               "type": "empty",
@@ -29,7 +29,7 @@
       {
         "id": "87c225982d71a811",
         "type": "tabs",
-        "dimension": 36.48897058823529,
+        "dimension": 36.213235294117645,
         "children": [
           {
             "id": "f0df14746b0ef5d3",
@@ -49,6 +49,16 @@
             }
           },
           {
+            "id": "71a40fc561a8008c",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
+            }
+          },
+          {
             "id": "0bd5ffab5d047e02",
             "type": "leaf",
             "state": {
@@ -61,12 +71,13 @@
               "title": "Bookmarks"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       },
       {
         "id": "9d0068e8ce304526",
         "type": "tabs",
-        "dimension": 28.125,
+        "dimension": 18.38235294117647,
         "children": [
           {
             "id": "0ea518d1a8358fb4",
@@ -87,7 +98,7 @@
       {
         "id": "b0b4df0f95ca260d",
         "type": "tabs",
-        "dimension": 35.38602941176471,
+        "dimension": 45.404411764705884,
         "children": [
           {
             "id": "4eb98d32774988fb",
@@ -140,38 +151,6 @@
         "type": "tabs",
         "children": [
           {
-            "id": "60820d66da32e45c",
-            "type": "leaf",
-            "state": {
-              "type": "backlink",
-              "state": {
-                "collapseAll": false,
-                "extraContext": false,
-                "sortOrder": "alphabetical",
-                "showSearch": false,
-                "searchQuery": "",
-                "backlinkCollapsed": false,
-                "unlinkedCollapsed": true
-              },
-              "icon": "links-coming-in",
-              "title": "Backlinks"
-            }
-          },
-          {
-            "id": "17f9305a02aeb774",
-            "type": "leaf",
-            "state": {
-              "type": "outgoing-link",
-              "state": {
-                "file": "README.md",
-                "linksCollapsed": false,
-                "unlinkedCollapsed": true
-              },
-              "icon": "links-going-out",
-              "title": "Outgoing links"
-            }
-          },
-          {
             "id": "0906458043c3b64c",
             "type": "leaf",
             "state": {
@@ -199,9 +178,62 @@
               "icon": "lucide-archive",
               "title": "All properties"
             }
+          },
+          {
+            "id": "56d7058648e0e234",
+            "type": "leaf",
+            "state": {
+              "type": "file-properties",
+              "state": {},
+              "icon": "lucide-info",
+              "title": "File properties"
+            }
           }
         ],
-        "currentTab": 3
+        "currentTab": 2
+      },
+      {
+        "id": "93b03da3972659ee",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "60820d66da32e45c",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          }
+        ]
+      },
+      {
+        "id": "07c7a0a9229812c7",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "17f9305a02aeb774",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          }
+        ]
       }
     ],
     "direction": "horizontal",
@@ -220,8 +252,10 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "71a40fc561a8008c",
+  "active": "98ab1d46e2143445",
   "lastOpenFiles": [
+    "peano/md/Entity.md",
+    "Untitled.md",
     "README.md",
     "peano-mock-b/README.md",
     "peano-mock-a/README.md",
@@ -229,7 +263,7 @@
     "peano-mock-b",
     "peano-b",
     "peano-a",
-    "peano-md/README.md",
+    "peano/README.md",
     "peano-sync/README.md",
     "peano-out/README.md",
     "peano-in/README.md",
