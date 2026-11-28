@@ -4,21 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "bc5b1dd0c1f1b23e",
+        "id": "24b3a634a2d64bb0",
         "type": "tabs",
         "children": [
           {
-            "id": "578fd39935684e93",
+            "id": "71a40fc561a8008c",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "README.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "README"
+              "title": "New tab"
             }
           }
         ]
@@ -33,7 +29,7 @@
       {
         "id": "87c225982d71a811",
         "type": "tabs",
-        "dimension": 46.30261660978384,
+        "dimension": 36.48897058823529,
         "children": [
           {
             "id": "f0df14746b0ef5d3",
@@ -68,9 +64,30 @@
         ]
       },
       {
+        "id": "9d0068e8ce304526",
+        "type": "tabs",
+        "dimension": 28.125,
+        "children": [
+          {
+            "id": "0ea518d1a8358fb4",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      },
+      {
         "id": "b0b4df0f95ca260d",
         "type": "tabs",
-        "dimension": 53.69738339021615,
+        "dimension": 35.38602941176471,
         "children": [
           {
             "id": "4eb98d32774988fb",
@@ -86,8 +103,29 @@
               "icon": "lucide-folder-closed",
               "title": "Files"
             }
+          },
+          {
+            "id": "929c6bfc3d319c43",
+            "type": "leaf",
+            "state": {
+              "type": "git-view",
+              "state": {},
+              "icon": "git-pull-request",
+              "title": "Source Control"
+            }
+          },
+          {
+            "id": "f893afa9203f7308",
+            "type": "leaf",
+            "state": {
+              "type": "git-history-view",
+              "state": {},
+              "icon": "history",
+              "title": "History"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
@@ -107,7 +145,6 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "README.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -162,28 +199,13 @@
               "icon": "lucide-archive",
               "title": "All properties"
             }
-          },
-          {
-            "id": "0ea518d1a8358fb4",
-            "type": "leaf",
-            "state": {
-              "type": "outline",
-              "state": {
-                "file": "README.md",
-                "followCursor": false,
-                "showSearch": false,
-                "searchQuery": ""
-              },
-              "icon": "lucide-list",
-              "title": "Outline"
-            }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -194,11 +216,13 @@
       "templates:Insert template": false,
       "command-palette:Open command palette": false,
       "bases:Create new base": false,
-      "table-editor-obsidian:Advanced Tables Toolbar": false
+      "table-editor-obsidian:Advanced Tables Toolbar": false,
+      "obsidian-git:Open Git source control": false
     }
   },
-  "active": "4eb98d32774988fb",
+  "active": "71a40fc561a8008c",
   "lastOpenFiles": [
+    "README.md",
     "peano-mock-b/README.md",
     "peano-mock-a/README.md",
     "peano-mock-a",
@@ -206,7 +230,6 @@
     "peano-b",
     "peano-a",
     "peano-md/README.md",
-    "README.md",
     "peano-sync/README.md",
     "peano-out/README.md",
     "peano-in/README.md",

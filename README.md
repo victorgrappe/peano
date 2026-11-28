@@ -35,6 +35,6 @@ git clone
 
 ## Glossary
 
-|   |
-| - |
-| Hello  |
+| Term | Description |
+| ---- | ----------- |
+| Stack | A coherent stack of one or many modules |
