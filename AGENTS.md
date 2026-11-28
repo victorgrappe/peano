@@ -6,12 +6,61 @@ This vault is also the git monorepo of the Peano project (see README.md for the 
 
 - `peano/md/` — markdown notes with YAML frontmatter properties.
 - `peano/base/peano.base` — Obsidian Bases file (core plugin `bases`, enabled in `.obsidian/core-plugins.json`): `filters`, `formulas`, `views`.
+- The base only sees notes under `peano/md/` — its filter is `file.path.contains("/md/")`.
 
 ## Ontology convention: `class` vs `type`
 
 - Class pages (`Entity`, `Actor`, `Company`, `Software`, `AI Model`, ...) use `class: "[[ParentClass]]"` = subclass-of. `Entity` is the root (no `class`).
 - Instance pages (`Mistral AI`, `Mistral Vibe`, ...) use `type: "[[Class]]"` = instance-of (no `class`).
 - Property names follow the `prop__subprop` convention (e.g. `wikipedia__cd`, `class__path`).
+
+## Ontology examples
+
+Class page (subclass-of), e.g. `peano/md/Task.md`:
+
+```yaml
+---
+class: "[[Action]]"
+---
+```
+
+Instance page (instance-of), e.g. `peano/md/Mistral AI.md`:
+
+```yaml
+---
+type: "[[Company]]"
+wikipedia__cd: Q119718658
+---
+```
+
+## Current taxonomy
+
+```
+Entity
+├── Action → Task
+├── Actor → Company
+└── Software → Application, AI Model
+```
+
+## Property vocabulary
+
+| Property | Used on | Meaning |
+| --- | --- | --- |
+| `class` | class pages | link to parent class (subclass-of) |
+| `type` | instance pages | link to class (instance-of) |
+| `description` | any note | free text |
+| `id` | instances | external identifier (e.g. model API name `mistral-large-4-0`) |
+| `created_by` | instances | link to the creating Actor |
+| `wikipedia__cd` | any note | Wikidata QID |
+| `image` | any note | link to a file in `peano/asset/` |
+
+Links are always `"[[Note Name]]"`. New properties follow `prop__subprop`.
+
+## Class or instance?
+
+- New **kind** of thing → class page, `class:` pointing at the closest existing parent.
+- Concrete **thing** → instance page, `type:` pointing at its class.
+- Never set both `class` and `type` on the same note. `Entity` is the root and has no `class`.
 
 ## The `class__path` formula (peano/base/peano.base)
 
