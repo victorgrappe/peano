@@ -14,7 +14,7 @@
               "type": "bases",
               "state": {
                 "file": "peano/base/peano.base",
-                "viewName": "file"
+                "viewName": "class"
               },
               "icon": "lucide-table",
               "title": "peano"
@@ -47,23 +47,8 @@
               "icon": "lucide-file",
               "title": "Mistral Vibe"
             }
-          },
-          {
-            "id": "2eaa4064b5e6c896",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "peano/md/AI Model.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "AI Model"
-            }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "vertical"
@@ -75,7 +60,7 @@
       {
         "id": "87c225982d71a811",
         "type": "tabs",
-        "dimension": 33.731617647058826,
+        "dimension": 30.422794117647058,
         "children": [
           {
             "id": "f0df14746b0ef5d3",
@@ -121,9 +106,9 @@
         "currentTab": 1
       },
       {
-        "id": "9d0068e8ce304526",
+        "id": "b0b4df0f95ca260d",
         "type": "tabs",
-        "dimension": 25.919117647058826,
+        "dimension": 69.57720588235294,
         "children": [
           {
             "id": "0ea518d1a8358fb4",
@@ -131,7 +116,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "peano/md/Mistral Vibe.md",
+                "file": "peano/base/peano.base",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -139,14 +124,7 @@
               "icon": "lucide-list",
               "title": "Outline"
             }
-          }
-        ]
-      },
-      {
-        "id": "b0b4df0f95ca260d",
-        "type": "tabs",
-        "dimension": 40.349264705882355,
-        "children": [
+          },
           {
             "id": "4eb98d32774988fb",
             "type": "leaf",
@@ -183,7 +161,7 @@
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "horizontal",
@@ -232,7 +210,7 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "peano/md/Mistral Vibe.md"
+                "file": "peano/base/peano.base"
               },
               "icon": "lucide-info",
               "title": "File properties"
@@ -251,7 +229,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "peano/md/Mistral Vibe.md",
+                "file": "peano/base/peano.base",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -276,7 +254,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "peano/md/Mistral Vibe.md",
+                "file": "peano/base/peano.base",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -303,16 +281,18 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "ca3117a57e687855",
+  "active": "1e174b2b0b852aac",
   "lastOpenFiles": [
-    "peano/base/peano.base",
     "peano/md/Entity.md",
+    "peano/md/Mistral Vibe.md",
     "peano/md/AI Model.md",
+    "peano/base/peano.base",
+    "peano/md/Untitled.md",
+    "peano/md/Task.md",
+    "peano/md/Action.md",
     "peano/asset/Pasted image 20261128023933.png",
     "peano/md/Peano Curve.md",
-    "peano/md/Untitled.md",
     "peano/README.md",
-    "peano/md/Mistral Vibe.md",
     "peano/md/Application.md",
     "peano/md/Software.md",
     "README.md",

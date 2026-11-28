@@ -2,9 +2,9 @@ views:
   - type: table
     name: file
     order:
-      - file.name
       - file.mtime
       - file.ctime
+      - file.name
       - class
       - type
       - file.links
@@ -18,10 +18,11 @@ views:
       - file.fullname
       - file.size
     sort:
-      - property: file.ctime
-        direction: ASC
+      - property: file.mtime
+        direction: DESC
     columnSize:
-      file.name: 104
+      file.name: 133
+      note.class: 122
       file.links: 291
       file.backlinks: 270
   - type: table
@@ -35,8 +36,9 @@ views:
       direction: ASC
     groupOrder:
       - 
-      - "[[Entity]]"
+      - "[[Action]]"
       - "[[Software]]"
+      - "[[Entity]]"
     order:
       - class
       - file.name
