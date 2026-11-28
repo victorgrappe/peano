@@ -8,6 +8,19 @@
         "type": "tabs",
         "children": [
           {
+            "id": "1e174b2b0b852aac",
+            "type": "leaf",
+            "state": {
+              "type": "bases",
+              "state": {
+                "file": "peano/base/peano.base",
+                "viewName": "file"
+              },
+              "icon": "lucide-table",
+              "title": "peano"
+            }
+          },
+          {
             "id": "98ab1d46e2143445",
             "type": "leaf",
             "state": {
@@ -27,7 +40,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Mistral Vibe.md",
+                "file": "peano/md/Mistral Vibe.md",
                 "mode": "source",
                 "source": false
               },
@@ -41,29 +54,15 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "AI Model.md",
+                "file": "peano/md/AI Model.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
               "title": "AI Model"
             }
-          },
-          {
-            "id": "1e174b2b0b852aac",
-            "type": "leaf",
-            "state": {
-              "type": "bases",
-              "state": {
-                "file": "peano/base/peano.base",
-                "viewName": "class"
-              },
-              "icon": "lucide-table",
-              "title": "peano"
-            }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "vertical"
@@ -123,7 +122,7 @@
       {
         "id": "9d0068e8ce304526",
         "type": "tabs",
-        "dimension": 29.411764705882355,
+        "dimension": 25.919117647058826,
         "children": [
           {
             "id": "0ea518d1a8358fb4",
@@ -145,7 +144,7 @@
       {
         "id": "b0b4df0f95ca260d",
         "type": "tabs",
-        "dimension": 36.856617647058826,
+        "dimension": 40.349264705882355,
         "children": [
           {
             "id": "4eb98d32774988fb",
@@ -303,18 +302,20 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "929c6bfc3d319c43",
+  "active": "1e174b2b0b852aac",
   "lastOpenFiles": [
-    "peano/README.md",
-    "peano/base/peano.base",
-    "AI Model.md",
-    "Mistral Vibe.md",
-    "Application.md",
-    "Software.md",
     "peano/md/Entity.md",
+    "peano/md/AI Model.md",
+    "peano/base/peano.base",
+    "peano/asset/Pasted image 20261128023933.png",
+    "peano/md/Peano Curve.md",
+    "peano/md/Untitled.md",
+    "peano/README.md",
+    "peano/md/Mistral Vibe.md",
+    "peano/md/Application.md",
+    "peano/md/Software.md",
     "README.md",
     "peano/base/peano.md",
-    "Untitled.md",
     "peano-mock-b/README.md",
     "peano-mock-a/README.md",
     "peano-mock-a",

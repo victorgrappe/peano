@@ -5,6 +5,8 @@ views:
       - file.name
       - file.mtime
       - file.ctime
+      - class
+      - type
       - file.links
       - file.backlinks
       - file.embeds
