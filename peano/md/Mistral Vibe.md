@@ -1,10 +1,14 @@
 ---
 type: "[[Application]]"
+created_by: "[[Mistral AI]]"
 ---
 # Models
 
-
-
+- [[Mistral Large 4]]
+- [[Mistral Medium 3.5]]
+- [[GLM 5.3 (Mistral Hosted)]]
+- [[GLM 5.3 Flash (Mistral Hosted)]]
+- [[DeepSeek V4.1 Flash (Mistral Hosted)]]
 
 # 2 Modes
 

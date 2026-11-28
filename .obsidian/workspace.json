@@ -11,13 +11,14 @@
             "id": "1e174b2b0b852aac",
             "type": "leaf",
             "state": {
-              "type": "bases",
+              "type": "split-diff-view",
               "state": {
-                "file": "peano/base/peano.base",
-                "viewName": "class"
+                "aFile": "peano/md/GLM 5.3 (Mistral Hosted).md",
+                "bFile": "peano/md/GLM 5.3 (Mistral Hosted).md",
+                "aRef": ""
               },
-              "icon": "lucide-table",
-              "title": "peano"
+              "icon": "diff",
+              "title": "Diff: GLM 5.3 (Mistral Hosted)  (Working Tree)"
             }
           },
           {
@@ -47,8 +48,23 @@
               "icon": "lucide-file",
               "title": "Mistral Vibe"
             }
+          },
+          {
+            "id": "c802f6a1b83c0197",
+            "type": "leaf",
+            "state": {
+              "type": "split-diff-view",
+              "state": {
+                "aFile": "peano/md/Actor.md",
+                "bFile": "peano/md/Actor.md",
+                "aRef": ""
+              },
+              "icon": "diff",
+              "title": "Diff: Actor  (Working Tree)"
+            }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "vertical"
@@ -116,7 +132,6 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "peano/base/peano.base",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -165,7 +180,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 309.078125
+    "width": 443.859375
   },
   "right": {
     "id": "882d79b27c37051f",
@@ -209,9 +224,7 @@
             "type": "leaf",
             "state": {
               "type": "file-properties",
-              "state": {
-                "file": "peano/base/peano.base"
-              },
+              "state": {},
               "icon": "lucide-info",
               "title": "File properties"
             }
@@ -229,7 +242,6 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "peano/base/peano.base",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -254,7 +266,6 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "peano/base/peano.base",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -281,13 +292,22 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "1e174b2b0b852aac",
+  "active": "c802f6a1b83c0197",
   "lastOpenFiles": [
-    "peano/md/Entity.md",
+    "peano/md/GLM 5.3 (Mistral Hosted).md",
+    "peano/md/DeepSeek.md",
+    "peano/md/Z.ai.md",
     "peano/md/Mistral Vibe.md",
-    "peano/md/AI Model.md",
+    "peano/md/Mistral Medium 3.5.md",
+    "peano/md/Mistral Large 4.md",
+    "peano/md/Mistral AI.md",
+    "peano/md/Company.md",
+    "peano/md/Actor.md",
     "peano/base/peano.base",
-    "peano/md/Untitled.md",
+    "peano/md/DeepSeek V4.1 Flash (Mistral Hosted).md",
+    "peano/md/GLM 5.3 Flash (Mistral Hosted).md",
+    "peano/md/Entity.md",
+    "peano/md/AI Model.md",
     "peano/md/Task.md",
     "peano/md/Action.md",
     "peano/asset/Pasted image 20261128023933.png",
@@ -310,10 +330,6 @@
     "peano-in",
     "peano-export",
     "peano-import",
-    "peano-explo",
-    "AGENTS.md.md",
-    "AGENTS.md",
-    "peano/AGENTS.md",
-    "peano/AGENTS.md.md"
+    "peano-explo"
   ]
 }
