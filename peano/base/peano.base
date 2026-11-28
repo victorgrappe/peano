@@ -11,6 +11,7 @@ formulas:
   class__path__7: if(formula.class__path__6.isEmpty(), "", list(formula.class__path__6)[0].asFile().properties["class"])
   class__path__8: if(formula.class__path__7.isEmpty(), "", list(formula.class__path__7)[0].asFile().properties["class"])
   class__path: '[formula.class__path__1, formula.class__path__2, formula.class__path__3, formula.class__path__4, formula.class__path__5, formula.class__path__6, formula.class__path__7, formula.class__path__8].filter(!value.isEmpty()).map(list(value)[0].asFile().basename).reverse().join(".")'
+  type_: file.backlinks.filter(list(value.asFile().properties["type"]).contains(file))
 views:
   - type: table
     name: file
@@ -21,6 +22,7 @@ views:
       - file.name
       - class
       - type
+      - formula.type_
       - file.links
       - file.backlinks
       - file.embeds
@@ -58,12 +60,15 @@ views:
       - class
       - formula.class__path
       - file.name
+      - formula.type_
       - file.backlinks
       - file.links
       - file.embeds
     columnSize:
       note.class: 122
+      formula.class__path: 155
       file.name: 104
+      formula.type_: 336
       file.backlinks: 231
       file.links: 229
   - type: table
